@@ -1,8 +1,12 @@
-:root{--navy:#0B2342;--navy2:#143459;--ink:#13263D;--mute:#52647A;--paper:#F3F6FA;--card:#fff;--line:#D9E1EA;--coral:#F27E6A;--coralD:#B93F2C;--coralL:#FDECE8;--blue:#2F6FDE;--teal:#0E8F83;--r:20px;--head:"Readex Pro","Vazirmatn",Tahoma,sans-serif;--body:"Vazirmatn","Segoe UI",Tahoma,sans-serif}
+/* One complete file per script: split web fonts break Persian joins and half-spaces in Safari */
+@font-face{font-family:"Vazirmatn";src:url(../fonts/Vazirmatn.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Readex Pro";src:url(../fonts/ReadexPro-latin.woff2) format("woff2");font-weight:300 600;font-display:swap}
+:root{--navy:#0B2342;--navy2:#143459;--ink:#13263D;--mute:#52647A;--paper:#F3F6FA;--card:#fff;--line:#D9E1EA;--coral:#F27E6A;--coralD:#B93F2C;--coralL:#FDECE8;--blue:#2F6FDE;--teal:#0E8F83;--r:20px;--body:"Vazirmatn",-apple-system,"Segoe UI",Tahoma,sans-serif;--head:var(--body);--hw:650}
+:root:lang(en){--head:"Readex Pro","Vazirmatn",-apple-system,"Segoe UI",sans-serif;--hw:500}
 *{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 16.5px/1.85 var(--body)}
 :lang(en) body{line-height:1.65}
-h1,h2,h3,h4{font-family:var(--head);font-weight:500;line-height:1.4;margin:0;text-wrap:balance}
+h1,h2,h3,h4{font-family:var(--head);font-weight:var(--hw);line-height:1.4;margin:0;text-wrap:balance}
 :lang(en) :is(h1,h2,h3){line-height:1.2;letter-spacing:-.015em}
 p{margin:0}a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 ul,ol{margin:0;padding:0;list-style:none}
@@ -41,3 +45,8 @@ dialog::backdrop{background:rgba(8,24,45,.6)}.dlg{background:#fff;border-radius:
 .tooth{overflow:visible}
 .seg{display:inline-flex;border-radius:99px;padding:4px;background:rgba(255,255,255,.14)}.seg button{border:0;background:none;color:inherit;border-radius:99px;min-height:36px;padding:0 .95em;font-size:.9rem;font-weight:600}.seg button[aria-pressed=true]{background:#fff;color:var(--navy)}
 .stars{color:#B26A00;letter-spacing:.08em}.stars i{color:#CBD5E0;font-style:normal}
+
+/* Persian letters must stay joined: never add letter spacing to them */
+:lang(fa){letter-spacing:0}
+select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%2313263D' stroke-width='2'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 14px center!important;padding-inline-end:38px!important}
+[dir=rtl] select{background-position:left 14px center!important}

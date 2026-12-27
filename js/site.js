@@ -89,21 +89,31 @@ ${fb.length ? `<section id="stories"><div class="wrap split"><p class="lab">${L(
   after();
 };
 /* Scroll behaviour, footer name sizing, story dots */
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+// A card taller than the space between menu and booking bar sticks only once its last line is visible
+function stackTops() {
+  const vh = document.documentElement.clientHeight, m = innerWidth <= 860;
+  document.querySelectorAll('.sv').forEach((x, i) => m ? x.style.setProperty('--top', Math.min(82 + i * 7, vh - x.offsetHeight - 92) + 'px') : x.style.removeProperty('--top'));
+}
 function onScroll() {
   const n = document.querySelector('.nav'), d = document.querySelector('.dock');
   if (n && !n.classList.contains('fixedw')) n.classList.toggle('wide', scrollY > innerHeight * .75);
   if (d) d.classList.toggle('on', scrollY > 500);
+  if (!calm.matches) { // each card shrinks slightly as the next one slides over it
+    const c = [...document.querySelectorAll('.sv')], t = c.map(x => x.getBoundingClientRect().top);
+    c.forEach((x, i) => { const p = i + 1 < c.length ? Math.min(1, Math.max(0, 1 - (t[i + 1] - t[i]) / x.offsetHeight)) : 0; x.style.transform = p ? `scale(${(1 - p * .05).toFixed(4)})` : ''; });
+  }
 }
 function fitName() {
   const w = document.querySelector('.wm'), s = w && w.firstElementChild; if (!s) return;
   w.style.fontSize = '100px'; w.style.fontSize = Math.floor(100 * w.clientWidth / s.getBoundingClientRect().width * .985) + 'px';
 }
 function after() {
-  onScroll(); fitName(); document.fonts?.ready.then(fitName);
+  stackTops(); onScroll(); fitName(); document.fonts?.ready.then(() => { fitName(); stackTops(); });
   const r = document.querySelector('.rail');
   if (r) { const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && setStory(+e.target.dataset.story)), { root: r, threshold: .6 }); [...r.children].forEach(c => io.observe(c)); }
 }
-addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', fitName);
+addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', () => { fitName(); stackTops(); });
 document.fonts?.addEventListener?.('loadingdone', fitName);
 const referForm = () => dialog(`<h3>${L('ارجاع بیمار', 'Refer a patient')}</h3><form id="rf" style="display:grid;gap:14px"><div class="two"><label class="fld">${L('نام شما', 'Your name')}<input name="dentist" required></label><label class="fld">${L('موبایل شما', 'Your mobile')}<input name="phone" type="tel" dir="ltr" required></label><label class="fld">${L('نام بیمار', 'Patient’s name')}<input name="patient" required></label><label class="fld">${L('موبایل بیمار', 'Patient’s mobile')}<input name="pphone" type="tel" dir="ltr" required></label></div><label class="fld">${L('شماره دندان (مثلاً ۳۶)', 'Tooth number (FDI, such as 36)')}<input name="tooth" inputmode="numeric" dir="ltr" required></label><label class="fld">${L('علت ارجاع', 'Reason for referral')}<textarea name="reason" rows="3" required></textarea></label><p>${L('نسخه نمایشی است. اطلاعات واقعی بیمار وارد نکنید.', 'This is a demo. Do not enter real patient details.')}</p><p class="err" role="alert" style="color:#A02F1D;font-weight:600"></p><button class="btn">${L('ارسال ارجاع', 'Send referral')}</button></form>`);
 document.addEventListener('click', e => {
@@ -114,7 +124,7 @@ document.addEventListener('click', e => {
   if (d.st) setStory(+d.st, 1);
   if (d.faq) { faqI = +d.faq; document.querySelectorAll('[data-faq]').forEach(x => x.setAttribute('aria-selected', x === b)); document.getElementById('faqp').innerHTML = faqHTML(); }
   if ('refer' in d) referForm();
-  if ('privacy' in d) dialog(`<h3>${L('حریم خصوصی', 'Privacy')}</h3><p>${L('این نسخه نمایشی است. هر چه وارد کنید فقط در همین مرورگر ذخیره می‌شود و برای کلینیک فرستاده نمی‌شود. قلم‌ها از گوگل و عکس دکتر از سایت کلینیک آریل بارگذاری می‌شوند. متن کامل حریم خصوصی پیش از راه‌اندازی اضافه می‌شود.', 'This is a demo. Anything you enter is saved only in this browser and is not sent to a clinic. Fonts load from Google and the doctor’s photo loads from Ariel’s website. A full privacy policy will be added before launch.')}</p>`);
+  if ('privacy' in d) dialog(`<h3>${L('حریم خصوصی', 'Privacy')}</h3><p>${L('این نسخه نمایشی است. هر چه وارد کنید فقط در همین مرورگر ذخیره می‌شود و برای کلینیک فرستاده نمی‌شود. عکس دکتر از سایت کلینیک آریل بارگذاری می‌شود. متن کامل حریم خصوصی پیش از راه‌اندازی اضافه می‌شود.', 'This is a demo. Anything you enter is saved only in this browser and is not sent to a clinic. The doctor’s photo loads from Ariel’s website. A full privacy policy will be added before launch.')}</p>`);
   if (b.closest('#menu')) document.getElementById('menu').classList.remove('open');
 });
 document.addEventListener('change', e => {
