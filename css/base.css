@@ -1,35 +1,34 @@
 /* One complete file per script: split web fonts break Persian joins and half-spaces in Safari */
 @font-face{font-family:"Vazirmatn";src:url(../fonts/Vazirmatn.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"Readex Pro";src:url(../fonts/ReadexPro-latin.woff2) format("woff2");font-weight:300 600;font-display:swap}
-:root{--navy:#0B2342;--navy2:#143459;--ink:#13263D;--mute:#52647A;--paper:#F3F6FA;--card:#fff;--line:#D9E1EA;--coral:#F27E6A;--coralD:#B93F2C;--coralL:#FDECE8;--blue:#2F6FDE;--teal:#0E8F83;--r:20px;--body:"Vazirmatn",-apple-system,"Segoe UI",Tahoma,sans-serif;--head:var(--body);--hw:650}
-:root:lang(en){--head:"Readex Pro","Vazirmatn",-apple-system,"Segoe UI",sans-serif;--hw:500}
+:root{--navy:#0B2342;--navy2:#143459;--ink:#13263D;--mute:#52647A;--paper:#F2F5F7;--card:#fff;--line:#D9E1EA;--acc:#1C6879;--coral:#1C6879;--coralD:#A33A2A;--coralL:#FAF0ED;--blue:#2F6FDE;--teal:#0E8F83;--r:6px;--body:"Vazirmatn",-apple-system,"Segoe UI",Tahoma,sans-serif;--head:var(--body);--hw:650}
+:root:lang(en){--head:Georgia,"Times New Roman","Vazirmatn",serif;--hw:400}
 *{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 16.5px/1.85 var(--body)}
 :lang(en) body{line-height:1.65}
 h1,h2,h3,h4{font-family:var(--head);font-weight:var(--hw);line-height:1.4;margin:0;text-wrap:balance}
-:lang(en) :is(h1,h2,h3){line-height:1.2;letter-spacing:-.015em}
+:lang(en) :is(h1,h2,h3){line-height:1.25}
 p{margin:0}a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 ul,ol{margin:0;padding:0;list-style:none}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .ic{width:1.35em;height:1.35em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:48px;padding:.55em 1.4em;border:1px solid transparent;border-radius:99px;font-weight:600;text-decoration:none;background:var(--navy);color:#fff;transition:background .2s,color .2s;line-height:1.4}
-.btn:hover{background:var(--navy2)}.btn.coral{background:var(--coral);color:#26100B}.btn.coral:hover{background:#ff9583}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:48px;padding:.55em 1.4em;border:1px solid transparent;border-radius:4px;font-weight:600;text-decoration:none;background:var(--navy);color:#fff;transition:background .2s,color .2s;line-height:1.4}
+.btn:hover{background:var(--navy2)}.btn.coral{background:var(--coral);color:#fff}.btn.coral:hover{background:#16596A}
 .btn.ghost{background:transparent;border-color:#B6C3D1;color:var(--ink)}.btn.ghost:hover{background:#E8EEF5}
 .btn.sm{min-height:40px;padding:.3em 1.05em;font-size:.9em}.btn[disabled]{opacity:.45;cursor:not-allowed}
 .btn.danger{background:#fff;border-color:#E3B4AB;color:var(--coralD)}
 .ava{display:inline-block;width:42px;height:42px;border-radius:50%;background:var(--navy) no-repeat;background-size:300px auto;background-position:-209px -20px;flex:none}
 .lang{background:none;border:0;padding:.5em .7em;min-height:44px;font-weight:600}
 .lang:hover{text-decoration:underline;text-underline-offset:.3em}
-.chip{display:inline-block;padding:.1em .8em;border-radius:99px;font-size:.82em;font-weight:600;white-space:nowrap;background:#E6ECF3;color:#33475E}
+.chip{display:inline-block;padding:.1em .8em;border-radius:4px;font-size:.82em;font-weight:600;white-space:nowrap;background:#E6ECF3;color:#33475E}
 .chip.confirmed{background:#DDF3EF;color:#085F57}.chip.requested{background:#FFF0D2;color:#7A4B00}.chip.cancelled{background:var(--coralL);color:#93301F}
-.sample{display:inline-block;font-size:.78em;font-weight:600;padding:.05em .7em;border:1px dashed #8FA0B3;border-radius:99px;color:var(--mute)}
+.sample{display:inline-block;font-size:.78em;font-weight:600;padding:.05em .7em;border:1px dashed #8FA0B3;border-radius:4px;color:var(--mute)}
 .demobar{display:flex;gap:1em;align-items:center;justify-content:center;background:#FFF0D2;color:#5F3B00;font-size:.85rem;padding:.35em 1em;line-height:1.6}
 .demobar button{background:none;border:0;text-decoration:underline;font-weight:600;white-space:nowrap;min-height:36px}
 dialog{border:0;padding:0;background:none;max-width:min(620px,calc(100vw - 24px));width:100%;color:inherit}
 dialog::backdrop{background:rgba(8,24,45,.6)}.dlg{background:#fff;border-radius:var(--r);padding:28px;position:relative}
 .dx{position:absolute;inset-inline-end:14px;top:14px;border:0;background:var(--paper);width:42px;height:42px;border-radius:50%;display:grid;place-items:center}
 .dlg h3{font-size:1.35rem;padding-inline-end:48px;margin-bottom:.5em}.dlg .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:1.4em}
-#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,90px);background:var(--navy);color:#fff;padding:.7em 1.5em;border-radius:99px;transition:transform .3s;z-index:99;max-width:92vw;visibility:hidden}
+#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,90px);background:var(--navy);color:#fff;padding:.7em 1.5em;border-radius:4px;transition:transform .3s;z-index:99;max-width:92vw;visibility:hidden}
 #toast.on{transform:translate(-50%,0);visibility:visible}
 .tooth .bone{fill:#E9DCC6}.tooth .gum{fill:#EFA59B}.tooth .outer{fill:#FFFDF6;stroke:#C9BFA8;stroke-width:2}.tooth .pulp{fill:#A62B2B;transition:fill .8s}
 .tooth .fill{fill:var(--coral);transform:scaleY(0);transform-origin:50% 100%;transform-box:fill-box;transition:transform 1.3s ease}
@@ -43,8 +42,8 @@ dialog::backdrop{background:rgba(8,24,45,.6)}.dlg{background:#fff;border-radius:
 @keyframes fl{to{transform:translateY(-16px)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .tooth{overflow:visible}
-.seg{display:inline-flex;border-radius:99px;padding:4px;background:rgba(255,255,255,.14)}.seg button{border:0;background:none;color:inherit;border-radius:99px;min-height:36px;padding:0 .95em;font-size:.9rem;font-weight:600}.seg button[aria-pressed=true]{background:#fff;color:var(--navy)}
-.stars{color:#B26A00;letter-spacing:.08em}.stars i{color:#CBD5E0;font-style:normal}
+.seg{display:inline-flex;border-radius:4px;padding:4px;background:rgba(255,255,255,.14)}.seg button{border:0;background:none;color:inherit;border-radius:4px;min-height:36px;padding:0 .95em;font-size:.9rem;font-weight:600}.seg button[aria-pressed=true]{background:#fff;color:var(--navy)}
+.stars{color:#9A6A12;letter-spacing:.08em}.stars i{color:#CBD5E0;font-style:normal}
 
 /* Persian letters must stay joined: never add letter spacing to them */
 :lang(fa){letter-spacing:0}
