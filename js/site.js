@@ -1,5 +1,5 @@
 const L2 = (fa, en) => ({ fa, en }), n2 = i => num(String(i).padStart(2, '0'));
-let urgent = 'pain', caseI = 0, storyI = 0, faqI = 0, qSvc = 'consult', qCl = '';
+let urgent = 'pain', svI = 0, caseI = 0, storyI = 0, faqI = 0, qSvc = 'consult', qCl = '';
 /* Free-licence photos (Pexels), cropped by its image server */
 const PX = (id, w, h) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=${w}&h=${h}`;
 const pic = (id, w, h, alt = '') => `<img src="${PX(id, w, h)}" width="${w}" height="${h}" loading="lazy" alt="${alt}">`;
@@ -69,7 +69,7 @@ window.render = () => {
 <div class="wrap tri">${x ? `<a href="${bookURL('consult', x)}"><h2>${L('زودترین وقت خالی', 'Next open time')}</h2><p>${fmt(x.date)}${L('، ساعت ', ', ')}${hm(x.at)}<br>${T(clinic(x.clinic).name)}</p><span>${L('رزرو همین وقت', 'Book this time')}</span></a>` : ''}<a href="#urgent"><h2>${L('درد یا ورم فوری', 'Urgent pain or swelling')}</h2><p>${L('اگر درد شدید، ورم یا ضربه دندان دارید، اول این راهنما را ببینید.', 'For strong pain, swelling or a dental injury, start with this guide.')}</p><span>${L('راهنمای فوری', 'Urgent guide')}</span></a><button data-refer><h2>${L('ارجاع از دندانپزشکان', 'Referring dentists')}</h2><p>${L('مشخصات بیمار و شماره دندان را مستقیم برای دکتر بفرستید.', 'Send the patient’s details and tooth number directly to the doctor.')}</p><span>${L('ارجاع بیمار', 'Refer a patient')}</span></button></div>
 <main>
 <section id="about"><div class="wrap duo"><div>${head(L('درباره من', 'About me'), L('تمرکز من روی حفظ دندانی است که هنوز می‌شود نگهش داشت', 'My focus is saving teeth that can still be kept'))}<div class="txt"><p>${L('من مهسا صادقی هستم و روی دندان‌هایی کار می‌کنم که درد یا عفونت دارند. پیش از شروع، علت درد، گزینه‌های درمان و تعداد جلسه‌ها را روشن توضیح می‌دهم.', 'I am Mahsa Sadeghi, and I treat teeth that are painful or infected. Before we start, I explain the cause, the options and how many visits to expect.')}</p><p>${L('در چند کلینیک کار می‌کنم. پرونده، برنامه درمان و پیام‌هایتان در همه آن‌ها همراه شماست.', 'I work at several clinics. Your record, treatment plan and messages follow you to each one.')}</p></div><a class="btn" href="#clinics">${L('کلینیک‌ها و ساعت‌ها', 'Clinics and hours')}</a></div><div class="cv"><h3>${L('سوابق', 'Experience and education')}</h3><ol>${ROAD.map(r => `<li><time>${T(r[0])}</time><div><b>${T(r[1])}</b><span>${T(r[2])}</span></div></li>`).join('')}</ol></div></div></section>
-<section class="tint" id="services"><div class="wrap">${head(L('خدمات تخصصی', 'Specialist services'), L('درمان‌های ریشه و داخل دندان', 'Treatment for the root and inside of the tooth'), L('اگر نمی‌دانید به کدام درمان نیاز دارید، معاینه را رزرو کنید.', 'If you are not sure what you need, book the pain check.'))}<div class="stk">${SERVICES.map((s, i) => `<article class="sv" style="--i:${i}"><div class="vis">${pic(SV[s.id][0], 900, 700)}</div><div class="svr"><div><span class="no">${n2(i + 1)}</span><h3>${T(s.name)}</h3><p class="d">${T(s.desc)}</p><b class="in">${s.id === 'trauma' ? L('برای این موارد', 'When to come') : L('شامل', 'What is included')}</b><ul class="ticks">${SV[s.id][1].map(t => `<li>${ic('check')}${T(t)}</li>`).join('')}</ul></div><a class="btn" href="book.html?svc=${s.id}">${L('رزرو ', 'Book: ')}${T(s.name)}</a></div></article>`).join('')}</div></div></section>
+<section class="tint" id="services"><div class="wrap">${head(L('خدمات تخصصی', 'Specialist services'), L('درمان‌های ریشه و داخل دندان', 'Treatment for the root and inside of the tooth'), L('اگر نمی‌دانید به کدام درمان نیاز دارید، معاینه را رزرو کنید.', 'If you are not sure what you need, book the pain check.'))}<div class="svt">${SERVICES.map((s, i) => `<button data-sv="${i}" aria-pressed="${i === svI}">${T(s.name)}</button>`).join('')}</div><div class="deck" id="deck">${SERVICES.map((s, i) => `<article class="sv" style="z-index:${9 - i}" aria-label="${T(s.name)}"><div class="vis">${pic(SV[s.id][0], 900, 700)}</div><div class="svr"><div><span class="no">${n2(i + 1)}</span><h3>${T(s.name)}</h3><p class="d">${T(s.desc)}</p><b class="in">${s.id === 'trauma' ? L('برای این موارد', 'When to come') : L('شامل', 'What is included')}</b><ul class="ticks">${SV[s.id][1].map(t => `<li>${ic('check')}${T(t)}</li>`).join('')}</ul></div><a class="btn" href="book.html?svc=${s.id}">${L('رزرو ', 'Book: ')}${T(s.name)}</a></div></article>`).join('')}</div><div class="pg"><button data-turn="-1" aria-label="${L('خدمت قبلی', 'Previous service')}">${ic('prev')}</button><span id="pgn" aria-live="polite"></span><button data-turn="1" aria-label="${L('خدمت بعدی', 'Next service')}">${ic('next')}</button></div></div></section>
 <section id="urgent"><div class="wrap ubox"><div><p class="lab">${L('درد فوری', 'Urgent pain')}</p><h2>${L('الان چه مشکلی دارید؟', 'What is happening now?')}</h2></div><div><div class="uopts">${Object.entries(URGENT).map(([k, u]) => `<button data-u="${k}" aria-pressed="${k === urgent}">${T(u.t)}</button>`).join('')}</div><div class="uans" id="uans" aria-live="polite">${urgentHTML()}</div></div></div></section>
 <section id="how" style="padding-top:0"><div class="wrap duo how"><div class="ph">${pic(4971514, 1000, 1000, L('مدل آموزشی برش‌خورده دندان و ریشه', 'Cut-away teaching model of a tooth and its roots'))}</div><div>${head(L('مراحل درمان ریشه', 'How a root canal works'), L('در هر مرحله چه اتفاقی می‌افتد', 'What happens at each step'))}<ol class="steps">${STEPS.map((s, i) => `<li><em>${n2(i + 1)}</em><div><h3>${T(s[0])}</h3><p>${T(s[1])}</p></div></li>`).join('')}</ol></div></div></section>
 <section class="dark" id="tech"><div class="wrap">${head(L('ابزار و فناوری', 'Tools and technology'), L('دید دقیق‌تر، درمان دقیق‌تر', 'Better vision, more precise treatment'), L('ابزارهایی که در درمان ریشه به کار می‌روند. نوع تجهیزات در هر کلینیک فرق دارد.', 'Tools used in root canal treatment. Equipment differs between clinics.'))}<div class="tech">${TECH.map(t => `<article>${pic(t[0], 800, 600)}<h3>${T(t[1])}</h3><p>${T(t[2])}</p></article>`).join('')}</div></div></section>
@@ -82,26 +82,40 @@ ${fb.length ? `<section class="tint" id="stories"><div class="wrap">${head(L('د
 </main>${footer(true)}`;
   after();
 };
-/* Scroll behaviour */
-const calm = matchMedia('(prefers-reduced-motion: reduce)');
-// A card taller than the space between menu and booking bar sticks only once its last line is visible
-function stackTops() {
-  const vh = document.documentElement.clientHeight, m = innerWidth <= 860, nav = document.querySelector('.nav')?.offsetHeight || 70;
-  document.querySelectorAll('.sv').forEach((x, i) => x.style.setProperty('--top', Math.min(nav + 12 + i * 6, vh - x.offsetHeight - (m ? 88 : 20)) + 'px'));
+/* Service pages turn like a book: Persian books open to the right, English to the left */
+const leaves = () => [...document.querySelectorAll('.sv')];
+function turn(n, focusTab) {
+  const c = leaves(); svI = Math.max(0, Math.min(c.length - 1, n));
+  c.forEach((x, i) => { x.classList.toggle('past', i < svI); x.inert = i !== svI; x.style.transform = ''; });
+  document.querySelectorAll('[data-sv]').forEach((b, i) => { b.setAttribute('aria-pressed', i === svI); if (i === svI && focusTab) b.parentNode.scrollTo({ left: b.offsetLeft - (b.parentNode.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' }); });
+  document.getElementById('pgn').textContent = L(`${num(svI + 1)} از ${num(c.length)}`, `${svI + 1} of ${c.length}`);
+  document.querySelector('[data-turn="-1"]').disabled = svI === 0; document.querySelector('[data-turn="1"]').disabled = svI === c.length - 1;
 }
-function onScroll() {
-  document.querySelector('.dock')?.classList.toggle('on', scrollY > 500);
-  if (calm.matches) return; // each card shrinks slightly as the next one slides over it
-  const c = [...document.querySelectorAll('.sv')], t = c.map(x => x.getBoundingClientRect().top);
-  c.forEach((x, i) => { const p = i + 1 < c.length ? Math.min(1, Math.max(0, 1 - (t[i + 1] - t[i]) / x.offsetHeight)) : 0; x.style.transform = p ? `scale(${(1 - p * .04).toFixed(4)})` : ''; });
+function swipe(deck) { // the page follows the finger
+  let x0 = null, y0, d = 0, leaf, moved = false; const dir = lang === 'fa' ? 1 : -1;
+  deck.addEventListener('pointerdown', e => { moved = false; if (e.pointerType === 'mouse') return; x0 = e.clientX; y0 = e.clientY; d = 0; });
+  deck.addEventListener('pointermove', e => {
+    if (x0 === null) return; const dx = (e.clientX - x0) * dir;
+    if (!moved) { if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - y0)) return; moved = true; deck.setPointerCapture?.(e.pointerId); }
+    d = dx; const c = leaves(); leaf = d > 0 ? c[svI] : c[svI - 1]; if (!leaf || (d > 0 && svI === c.length - 1)) { leaf = null; return; }
+    c.forEach(x => { if (x !== leaf) { x.style.transform = ''; x.classList.remove('drag'); } });
+    const p = Math.min(1, Math.abs(d) / (deck.offsetWidth * .9)), a = (d > 0 ? p : 1 - p) * 100;
+    leaf.classList.add('drag'); leaf.style.transform = `rotateY(${a * dir}deg)`;
+  });
+  const end = e => { if (x0 === null) return; x0 = null; leaves().forEach(x => x.classList.remove('drag')); if (moved) turn(e.type === 'pointerup' && leaf && Math.abs(d) > 45 ? svI + Math.sign(d) : svI, 1); leaf = null; };
+  deck.addEventListener('pointerup', end); deck.addEventListener('pointercancel', end);
+  deck.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
 }
-function after() { stackTops(); onScroll(); document.fonts?.ready.then(stackTops); }
-addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', stackTops);
+function onScroll() { document.querySelector('.dock')?.classList.toggle('on', scrollY > 500); }
+function after() { onScroll(); const d = document.getElementById('deck'); if (d) { turn(svI); swipe(d); new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); d.querySelectorAll('img').forEach(i => i.loading = 'eager'); } }, { rootMargin: '1200px' }).observe(d); } }
+addEventListener('scroll', onScroll, { passive: true });
 const referForm = () => dialog(`<h3>${L('ارجاع بیمار', 'Refer a patient')}</h3><form id="rf" style="display:grid;gap:14px"><div class="two"><label class="fld">${L('نام شما', 'Your name')}<input name="dentist" required></label><label class="fld">${L('موبایل شما', 'Your mobile')}<input name="phone" type="tel" dir="ltr" required></label><label class="fld">${L('نام بیمار', 'Patient’s name')}<input name="patient" required></label><label class="fld">${L('موبایل بیمار', 'Patient’s mobile')}<input name="pphone" type="tel" dir="ltr" required></label></div><label class="fld">${L('شماره دندان (مثلاً ۳۶)', 'Tooth number (FDI, such as 36)')}<input name="tooth" inputmode="numeric" dir="ltr" required></label><label class="fld">${L('علت ارجاع', 'Reason for referral')}<textarea name="reason" rows="3" required></textarea></label><p>${L('نسخه نمایشی است. اطلاعات واقعی بیمار وارد نکنید.', 'This is a demo. Do not enter real patient details.')}</p><p class="err" role="alert" style="color:#A02F1D;font-weight:600"></p><button class="btn">${L('ارسال ارجاع', 'Send referral')}</button></form>`);
 document.addEventListener('click', e => {
   const b = e.target.closest('button,a'); if (!b) return; const d = b.dataset;
   if (d.u) { urgent = d.u; document.querySelectorAll('[data-u]').forEach(x => x.setAttribute('aria-pressed', x === b)); document.getElementById('uans').innerHTML = urgentHTML(); }
   if (d.case) { caseI = +d.case; document.querySelectorAll('[data-case]').forEach(x => x.setAttribute('aria-expanded', x === b)); const a = document.getElementById('ba'); a.style.setProperty('--p', '50%'); a.innerHTML = baHTML(); }
+  if (d.sv) turn(+d.sv, 1);
+  if (d.turn) turn(svI + +d.turn, 1);
   if (d.st) { storyI = +d.st; document.querySelectorAll('[data-st]').forEach(x => x.setAttribute('aria-pressed', x === b)); document.getElementById('st').innerHTML = storyHTML(); }
   if (d.faq) { faqI = +d.faq; document.querySelectorAll('[data-faq]').forEach(x => x.setAttribute('aria-selected', x === b)); document.getElementById('faqp').innerHTML = faqHTML(); }
   if ('refer' in d) referForm();
